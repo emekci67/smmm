@@ -103070,7 +103070,7 @@ s=t.N
 s=A.aQM(new A.as7(n),B.NF,A.cc([h],s),s)
 h=A.iy($.b0.al().a.h(0,"ses_hiz"))
 r=t.p
-h=A.bz(A.b([B.WK,B.eZ,A.d2(A.ab("Sesli okuma h\u0131z\u0131: "+B.d.aj(h==null?1:h,2)+"\xd7",m,m,m,m,j,m,m),1),A.oY(B.a2E,m,m,new A.as8(a),m,m)],r),B.v,B.n,B.q,0,m)
+h=A.bz(A.b([B.WK,B.eZ,A.d2(A.ab("Sesli okuma h\u0131z\u0131: "+B.d.aj(h==null?1:h,2)+"\xd7",m,m,m,m,j,m,m),1),A.oY(B.a2F,m,m,new A.as8(a),m,m)],r),B.v,B.n,B.q,0,m)
 q=A.iy($.b0.al().a.h(0,"ses_hiz"))
 if(q==null)q=1
 q=A.aKm(m,10,m,m,1.6,0.6,new A.as9(n),q)
@@ -103104,7 +103104,7 @@ A.as6.prototype={
 $0(){},
 $S:0}
 A.as8.prototype={
-$0(){return A.tj("deneme","Merhaba. Ba\u011f\u0131ms\u0131z Denet\xe7ilik uygulamas\u0131nda sesli okuma b\xf6yle duyulur.",this.a)},
+$0(){return A.tj("deneme","Merhaba. SMMM S\u0131nav\u0131 uygulamas\u0131nda sesli okuma b\xf6yle duyulur.",this.a)},
 $S:0}
 A.as9.prototype={
 $1(a){return this.a5x(a)},
@@ -103154,7 +103154,7 @@ return A.G($async$$0,r)},
 $S:11}
 A.as2.prototype={
 $1(a){var s=null
-return A.aIA(A.b([A.oY(B.a2I,s,s,new A.as0(a),s,s),A.aai(B.a2M,new A.as1(a))],t.p),B.a2T,B.a2v)},
+return A.aIA(A.b([A.oY(B.a2J,s,s,new A.as0(a),s,s),A.aai(B.a2N,new A.as1(a))],t.p),B.a2U,B.a2v)},
 $S:134}
 A.as0.prototype={
 $0(){A.cm(this.a,!1).k6(!1)
@@ -103363,7 +103363,7 @@ d=A.ab(""+e.length+" \xf6zet maddesi \u2022 "+k.x.length+" kilit konu",a1,a1,a1,
 c=A.b([],q)
 for(b=e.length,a=0;a<e.length;e.length===b||(0,A.r)(e),++a){a0=e[a]
 c.push(new A.aq(B.pY,A.bz(A.b([new A.aq(B.K0,A.eG(B.mc,A.y(a4).ax.a===B.L?B.b.gT(r):B.b.gad(r),a1,16),a1),new A.fJ(1,B.bC,A.fE(a0,a1),a1)],q),B.a0,B.n,B.q,0,a1),a1))}c.push(B.ce)
-c.push(new A.cS(B.hO,a1,a1,new A.vx(B.a5q,!0,new A.aEP(this,a4,k),a1,a1,a1,a1,B.o,a1,!1,a1,!0,a1,new A.HC(B.a2C,B.M_,a1,a1,a1),a1),a1))
+c.push(new A.cS(B.hO,a1,a1,new A.vx(B.a5q,!0,new A.aEP(this,a4,k),a1,a1,a1,a1,B.o,a1,!1,a1,!0,a1,new A.HC(B.a2D,B.M_,a1,a1,a1),a1),a1))
 n.push(new A.aq(B.d8,new A.j2(new A.je(j,A.aa3(c,B.iy,new A.c6(new A.bp(h,h,h,h),B.m),!1,new A.vU(g,a3,40,a1),new A.c6(new A.bp(i,i,i,i),B.m),d,B.Ka,f,a1),a1),a1,a1,B.a_,a1,24,a1),a1))}return A.eM(n,a1,B.dD,a1,!1)}}
 A.aEM.prototype={
 $1(a){return a.Q},
@@ -103922,7 +103922,7 @@ r=i.p3
 i=r==null?i.k2:r
 r=j.f
 q=t.p
-p=A.b([B.H3,B.ce,A.ab("Ba\u011f\u0131ms\u0131z Denet\xe7ilik",k,k,k,k,r,B.bZ,k),B.bY],q)
+p=A.b([B.H3,B.ce,A.ab("SMMM S\u0131nav\u0131",k,k,k,k,r,B.bZ,k),B.bY],q)
 if($.PZ)p.push(new A.aq(B.d8,new A.PN("Bu s\xfcr\xfcmde i\xe7erik korumas\u0131 yenilendi; \xf6nceki etkinle\u015ftirme kodu ge\xe7erli de\u011fil. Cihaz kodunuz ayn\u0131d\u0131r: a\u015fa\u011f\u0131daki d\xfc\u011fmeyle bir kez yeni kod isteyin. \u0130lerlemeniz korunur.",k),k))
 p.push(A.ab('Uygulamay\u0131 kullanmak i\xe7in bu cihaza \xf6zel etkinle\u015ftirme kodu gerekir. "WhatsApp ile kod iste" d\xfc\u011fmesine dokunun; cihaz kodunuz uygulama sahibine iletilir ve etkinle\u015ftirme kodunuz size WhatsApp ile g\xf6nderilir. Kod uzundur, elle yazmay\u0131n: gelen mesaj\u0131 kopyalay\u0131p a\u015fa\u011f\u0131daki alana yap\u0131\u015ft\u0131r\u0131n.\nNot: Cihaz kodu bu kurulumda \xfcretilir. Uygulama silinip yeniden kurulursa ya da uygulama verileri temizlenirse yeni bir kod olu\u015fur ve yeniden etkinle\u015ftirme gerekir.',k,k,k,k,j.z,B.bZ,k))
 p.push(B.bX)
@@ -103956,7 +103956,7 @@ A.ar_.prototype={
 $0(){return A.LJ(this.a,this.b,"Cihaz kodu kopyaland\u0131")},
 $S:0}
 A.ar0.prototype={
-$0(){return A.a4b(this.a,"905053179919","Merhaba, Ba\u011f\u0131ms\u0131z Denet\xe7ilik uygulamas\u0131 i\xe7in etkinle\u015ftirme kodu talep ediyorum.\nCihaz kodum: "+this.b)},
+$0(){return A.a4b(this.a,"905053179919","Merhaba, SMMM S\u0131nav\u0131 uygulamas\u0131 i\xe7in etkinle\u015ftirme kodu talep ediyorum.\nCihaz kodum: "+this.b)},
 $S:0}
 A.ar1.prototype={
 $0(){var s=0,r=A.H(t.H),q=this,p,o,n
@@ -103971,14 +103971,14 @@ return A.G($async$$0,r)},
 $S:11}
 A.Md.prototype={
 G(a){var s=null,r=A.aMe(B.ar)
-return A.aPJ(s,s,!1,A.f4(s,A.kX(!0,A.eY(new A.aq(B.dF,A.bX(A.b([B.Mb,B.b4,B.a2U,B.b8,B.a2L,B.b8,A.ab(this.c,4,B.ak,s,s,B.a21,B.bZ,s),B.f0,A.iP(B.Md,B.Dj,A.b9i(),s)],t.p),B.v,B.n,B.ax),s),s,s),!1,B.a_,!0),s),r,B.nM,"")}}
+return A.aPJ(s,s,!1,A.f4(s,A.kX(!0,A.eY(new A.aq(B.dF,A.bX(A.b([B.Mb,B.b4,B.a2V,B.b8,B.a2M,B.b8,A.ab(this.c,4,B.ak,s,s,B.a21,B.bZ,s),B.f0,A.iP(B.Md,B.Dj,A.b9i(),s)],t.p),B.v,B.n,B.ax),s),s,s),!1,B.a_,!0),s),r,B.nM,"")}}
 A.U2.prototype={
 G(a){return new A.k_($.aIr(),new A.aql(),null,null,t.Id)}}
 A.aql.prototype={
 $3(a,b,c){var s=A.aC(["acik",B.a3f,"koyu",B.Dk],t.N,t.jm),r=A.bJ($.b0.al().a.h(0,"tema")),q=s.h(0,r==null?"koyu":r)
 if(q==null)q=B.nM
 s=A.aMe(B.ar)
-return A.aPJ(new A.aqk(),A.aMe(B.L),!1,B.Na,s,q,"Ba\u011f\u0131ms\u0131z Denet\xe7ilik")},
+return A.aPJ(new A.aqk(),A.aMe(B.L),!1,B.Na,s,q,"SMMM S\u0131nav\u0131")},
 $S:631}
 A.aqk.prototype={
 $2(a,b){var s,r,q=A.b2(a,B.aq)
@@ -104019,7 +104019,7 @@ o=A.b([m,B.b8,A.ab(o,q,q,q,q,A.y(a).ok.w,q,q)],t.p)
 p=p.b
 if(p!=null)o.push(new A.aq(B.iv,A.ab(n?"Kitaptaki yeri: "+p:"H\xfck\xfcm: "+p,q,q,q,q,q,q,q),q))
 o.push(B.bX)
-if((s?q:l.d)!=null)o.push(A.iP(B.Mq,B.a2J,new A.aHL(l),q))
+if((s?q:l.d)!=null)o.push(A.iP(B.Mq,B.a2K,new A.aHL(l),q))
 return new A.aq(B.Ky,A.bX(o,B.a0,B.n,B.ax),q)},
 $S:236}
 A.aHL.prototype={
@@ -104274,7 +104274,7 @@ k=A.fX(g,a3,a3,!0,!0,k,new A.R8(A.CI(B.In,B.i,6,(a2.giB()+1)/a2.a.c.length),B.XP
 j=a2.giB()
 h=A.b([],i)
 if(a2.z)h.push(B.TN)
-if(a2.Q)B.b.O(h,A.b([B.Nh,new A.cS(B.cj,a3,a3,A.iP(B.Mo,B.a2R,a2.gatV(),a3),a3),B.b4],i))
+if(a2.Q)B.b.O(h,A.b([B.Nh,new A.cS(B.cj,a3,a3,A.iP(B.Mo,B.a2S,a2.gatV(),a3),a3),B.b4],i))
 if(a2.y){a5=a2.a.c.length
 g=A.aP5(p/a5,B.i)
 a5=B.d.aj(A.aUE(p,o,a5),1)
@@ -104311,8 +104311,8 @@ b=a2.d
 h.push(new A.F6(g,f,r.h(0,b===$?a2.d=a2.a.d:b)===g,s,g===l,new A.aE2(a2,g),a3))}if(a2.a.f!=null&&!a2.y&&a2.as==null&&r.h(0,a2.giB())!=null)h.push(new A.cS(B.hO,a3,a3,new A.FM(!0,a2.gaA_(),a3,a3,a3,a3,B.o,a3,!1,a3,!0,a3,new A.a1r(B.a3_,B.Mm,a3,a3,a3),a3),a3))
 if(s){a5=r.h(0,a2.giB())===l?"guncel":"uyari"
 B.b.O(h,A.b([B.b4,new A.ft(a5,"Do\u011fru cevap: "+l,a4.d,B.bJ,a3),A.aHk(a7,a4.y)],i))}a5=A.eM(h,new A.dr(j,t.f3),B.Km,a3,!1)
-r=A.aJY(B.qO,B.a2V,a2.giB()>0?new A.aE3(a2):a3)
-return A.aQh(n,A.f4(k,a5,A.kX(!0,new A.aq(B.Kp,A.bz(A.b([r,B.hy,A.iP(B.mg,B.a2O,a2.giB()<a2.a.c.length-1?new A.aE4(a2):a3,a3)],i),B.v,B.n,B.q,0,a3),a3),!1,B.a_,!0)),new A.aE5(a2,a7),t.K)}}
+r=A.aJY(B.qO,B.a2W,a2.giB()>0?new A.aE3(a2):a3)
+return A.aQh(n,A.f4(k,a5,A.kX(!0,new A.aq(B.Kp,A.bz(A.b([r,B.hy,A.iP(B.mg,B.a2P,a2.giB()<a2.a.c.length-1?new A.aE4(a2):a3,a3)],i),B.v,B.n,B.q,0,a3),a3),!1,B.a_,!0)),new A.aE5(a2,a7),t.K)}}
 A.aE7.prototype={
 $1(a){return this.a.Y2()},
 $S:50}
@@ -104375,7 +104375,7 @@ return null},
 $S:0}
 A.aDP.prototype={
 $1(a){var s=null
-return A.aIA(A.b([A.oY(B.Dh,s,s,new A.aDN(a),s,s),A.aai(B.Di,new A.aDO(a))],t.p),B.a2N,B.a2Q)},
+return A.aIA(A.b([A.oY(B.Dh,s,s,new A.aDN(a),s,s),A.aai(B.Di,new A.aDO(a))],t.p),B.a2O,B.a2R)},
 $S:134}
 A.aDN.prototype={
 $0(){A.cm(this.a,!1).k6(!1)
@@ -104520,7 +104520,7 @@ l=A.y(a).ax.a===B.L?B.b.gT(m):B.b.gad(m)
 q=A.lE(s,A.CI(B.b.gT(m).bw(0.25),l,8,r/q),B.b2)
 r=A.bz(A.b([k.WZ(B.qK,""+k.r,B.c8),B.hy,A.ab("\u2190 Tekrar   \xb7   Bildim \u2192",j,j,j,j,i.Q,j,j),B.hy,k.WZ(B.qG,""+k.f,B.d3)],g),B.v,B.n,B.q,0,j)
 l=k.w
-return A.f4(h,new A.aq(B.Kv,A.bX(A.b([q,B.ce,r,B.b4,A.d2(A.qL(j,A.aKH(A.aKG(l/n*0.25,A.hg(k.gwD(),new A.axY(k,p,o),j)),new A.f(l,0)),B.am,!1,j,j,j,j,new A.axZ(k,n),j,new A.ay_(k),j,j,j,j,j,j,j,new A.ay0(k),j,j,j,j,j,j),1),B.f_,A.bz(A.b([A.d2(A.aJY(B.mf,B.a31,new A.ay1(k)),1),B.bM,A.d2(A.iP(B.qS,B.a2W,new A.ay2(k),j),1)],g),B.v,B.n,B.q,0,j)],g),B.v,B.n,B.q),j),j)},
+return A.f4(h,new A.aq(B.Kv,A.bX(A.b([q,B.ce,r,B.b4,A.d2(A.qL(j,A.aKH(A.aKG(l/n*0.25,A.hg(k.gwD(),new A.axY(k,p,o),j)),new A.f(l,0)),B.am,!1,j,j,j,j,new A.axZ(k,n),j,new A.ay_(k),j,j,j,j,j,j,j,new A.ay0(k),j,j,j,j,j,j),1),B.f_,A.bz(A.b([A.d2(A.aJY(B.mf,B.a31,new A.ay1(k)),1),B.bM,A.d2(A.iP(B.qS,B.a2X,new A.ay2(k),j),1)],g),B.v,B.n,B.q,0,j)],g),B.v,B.n,B.q),j),j)},
 WZ(a,b,c){var s=null,r=c.bw(0.15),q=A.c0(12)
 return A.bY(s,A.bz(A.b([A.eG(a,c,s,16),B.jL,A.ab(b,s,s,s,s,A.dq(s,s,c,s,s,s,s,s,s,s,s,s,s,s,B.as,s,s,!0,s,s,s,s,s,s,s,s),s,s)],t.p),B.v,B.n,B.q,0,s),B.o,s,new A.bm(r,s,s,q,s,s,B.K),s,s,s,B.iw,s,s,s)},
 ZP(a,b,c,d){var s,r,q,p,o,n,m,l,k=null,j=A.y(a).ok,i=A.y(a).ax.a===B.L,h=this.w,g=Math.abs(h)
@@ -104785,7 +104785,7 @@ A.wl.prototype={
 ab(){return new A.Z4()}}
 A.Z4.prototype={
 G(a){var s=this,r=null,q=A.y(a).ok,p=s.a.c==="klasik",o=A.fX(r,r,r,!0,!0,r,r,1,r,r,r,!1,r,!1,r,r,r,r,!0,r,r,r,r,r,A.ab(p?"Bilgi Yar\u0131\u015fmas\u0131":"Do\u011fru mu, Yanl\u0131\u015f m\u0131?",r,r,r,r,r,r,r),r,r,r,1,r,!0),n=p?B.dN:B.eB,m=p?"trophy":"high_voltage",l=q.w,k=A.ab("Nas\u0131l oynan\u0131r?",r,r,r,r,l==null?r:l.be(B.i),r,r),j=p?"\u2022 3 canla ba\u015flars\u0131n, her yanl\u0131\u015fta bir can gider.\n\u2022 Her soru i\xe7in 45 saniye.\n\u2022 Do\u011fru: 100 puan + kalan s\xfcre bonusu + seri bonusu.\n\u2022 En fazla 20 soru.":"\u2022 Toplam 60 saniye.\n\u2022 Kart\u0131n sorusu ve bir yan\u0131t g\xf6sterilir: yan\u0131t do\u011fru mu?\n\u2022 Do\u011fru: 50 puan \xd7 seri \xe7arpan\u0131 (en fazla \xd74).\n\u2022 Yanl\u0131\u015fta seri s\u0131f\u0131rlan\u0131r ve 3 saniye kaybedersin.",i=q.z,h=t.p
-return A.f4(o,A.eM(A.b([A.hw(A.bX(A.b([new A.em(m,64,r),B.b8,k,B.bY,A.ab(j,r,r,r,r,i==null?r:i.be(B.i),r,r)],h),B.a0,B.n,B.q),new A.cw(B.ac,B.at,B.ag,n,r,r),r,B.dE,r,24),B.bX,A.ab("Ders se\xe7",r,r,r,r,l,r,r),B.b8,new A.ux(s.d,new A.azw(s),r),B.bX,A.hw(A.bz(A.b([B.WO,B.bM,A.ab("Rekorun: "+A.vI(s.a.c)+" puan",r,r,r,r,l,r,r)],h),B.v,B.n,B.q,0,r),r,r,B.bS,r,24),B.bX,A.iP(B.Mg,B.a2P,new A.azx(s,a,p),r)],h),r,B.q2,r,!1),r)}}
+return A.f4(o,A.eM(A.b([A.hw(A.bX(A.b([new A.em(m,64,r),B.b8,k,B.bY,A.ab(j,r,r,r,r,i==null?r:i.be(B.i),r,r)],h),B.a0,B.n,B.q),new A.cw(B.ac,B.at,B.ag,n,r,r),r,B.dE,r,24),B.bX,A.ab("Ders se\xe7",r,r,r,r,l,r,r),B.b8,new A.ux(s.d,new A.azw(s),r),B.bX,A.hw(A.bz(A.b([B.WO,B.bM,A.ab("Rekorun: "+A.vI(s.a.c)+" puan",r,r,r,r,l,r,r)],h),B.v,B.n,B.q,0,r),r,r,B.bS,r,24),B.bX,A.iP(B.Mg,B.a2Q,new A.azx(s,a,p),r)],h),r,B.q2,r,!1),r)}}
 A.azw.prototype={
 $1(a){var s=this.a
 return s.P(new A.azv(s,a))},
@@ -105042,7 +105042,7 @@ return A.G($async$iY,r)},
 G(a1){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=this,b=null,a=A.y(a1).ok,a0=c.e
 a0===$&&A.a()
 if(a0.length<2)return A.f4(A.fX(b,b,b,!0,!0,b,b,1,b,b,b,!1,b,!1,b,b,b,b,!0,b,b,b,b,b,b,b,b,b,1,b,!0),B.H4,b)
-if(c.ax){a0=A.fX(b,b,b,!0,!0,b,b,1,b,b,b,!1,b,!1,b,b,b,b,!0,b,b,b,b,b,B.a2H,b,b,b,1,b,!0)
+if(c.ax){a0=A.fX(b,b,b,!0,!0,b,b,1,b,b,b,!1,b,!1,b,b,b,b,!0,b,b,b,b,b,B.a2I,b,b,b,1,b,!0)
 s=c.x
 r=c.z
 q=c.Q
@@ -105083,7 +105083,7 @@ g=A.b([j,B.bY,h,B.f0,A.bY(b,A.bX(A.b([f,B.bY,A.fE(e,b)],d),B.a0,B.n,B.q),B.o,b,n
 if(c.at===!1){j=c.w
 j===$&&A.a()
 j=j?"Bu yan\u0131t do\u011fruydu":"Do\u011fru yan\u0131t"
-B.b.O(g,A.b([B.b4,new A.ft("uyari",j,c.f.c,B.bJ,b)],d))}return A.f4(s,new A.aq(B.Kk,A.bX(A.b([new A.Kx(r,o,b,""+q+" sn",b),B.ce,l,B.f_,A.d2(A.aID(A.SR(A.bX(g,B.a0,B.n,B.q),b,B.am,b,b,B.av),new A.bm(b,b,k,m,b,new A.cw(B.ac,B.at,B.ag,a0,b,b),B.K),B.J,b,b,B.dE,1/0),1),B.f_,A.bz(A.b([A.d2(A.iP(B.M8,B.a2G,new A.avf(c),A.Or(B.b.gad(B.j0),B.i,B.pX,b,b,b)),1),B.bM,A.d2(A.iP(B.qS,B.a36,new A.avg(c),A.Or(B.b.gad(B.eB),B.i,B.pX,b,b,b)),1)],d),B.v,B.n,B.q,0,b)],d),B.v,B.n,B.q),b),b)}}
+B.b.O(g,A.b([B.b4,new A.ft("uyari",j,c.f.c,B.bJ,b)],d))}return A.f4(s,new A.aq(B.Kk,A.bX(A.b([new A.Kx(r,o,b,""+q+" sn",b),B.ce,l,B.f_,A.d2(A.aID(A.SR(A.bX(g,B.a0,B.n,B.q),b,B.am,b,b,B.av),new A.bm(b,b,k,m,b,new A.cw(B.ac,B.at,B.ag,a0,b,b),B.K),B.J,b,b,B.dE,1/0),1),B.f_,A.bz(A.b([A.d2(A.iP(B.M8,B.a2H,new A.avf(c),A.Or(B.b.gad(B.j0),B.i,B.pX,b,b,b)),1),B.bM,A.d2(A.iP(B.qS,B.a36,new A.avg(c),A.Or(B.b.gad(B.eB),B.i,B.pX,b,b,b)),1)],d),B.v,B.n,B.q,0,b)],d),B.v,B.n,B.q),b),b)}}
 A.avb.prototype={
 $1(a){var s=this.a
 return s.a.c==null||B.b.gT(a.a.split("-"))===s.a.c},
@@ -105320,7 +105320,7 @@ $0(){return this.a.jq(B.mY)},
 $S:0}
 A.azM.prototype={
 $0(){var s=null
-return this.a.jq(A.f4(A.fX(s,s,s,!0,!0,s,s,1,s,s,s,!1,s,!1,s,s,s,s,!0,s,s,s,s,s,B.a2S,s,s,s,1,s,!0),A.eM(A.b([new A.nt(this.b.a,s)],t.p),s,B.bS,s,!1),s))},
+return this.a.jq(A.f4(A.fX(s,s,s,!0,!0,s,s,1,s,s,s,!1,s,!1,s,s,s,s,!0,s,s,s,s,s,B.a2T,s,s,s,1,s,!0),A.eM(A.b([new A.nt(this.b.a,s)],t.p),s,B.bS,s,!1),s))},
 $S:0}
 A.aA3.prototype={
 $1(a){return A.aOY(a,new A.T5(this.a,13,13,this.b),B.xu,!0)},
@@ -109972,8 +109972,8 @@ B.fP=new A.qA(2,"medium")
 B.m6=new A.qA(3,"high")
 B.be=new A.hn(900)
 B.a0x=new A.n(!0,B.i,null,null,null,null,19,B.be,null,0.6,null,null,1.1,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a2X=new A.bo("BA\u011eIMSIZ DENET\xc7\u0130L\u0130K",null,B.a0x,null,null,null,null,1,null,null)
-B.KZ=new A.vz(B.ef,B.cj,B.a2X,null)
+B.a2C=new A.bo("SMMM SINAVI",null,B.a0x,null,null,null,null,1,null,null)
+B.KZ=new A.vz(B.ef,B.cj,B.a2C,null)
 B.Q=new A.A(0,0)
 B.L_=new A.Ot(B.Q,B.Q)
 B.bC=new A.Ow(0,"tight")
@@ -110453,8 +110453,8 @@ B.a3c=new A.bo("Tekrar",null,null,null,null,null,null,null,null,null)
 B.Fx=new A.hU("tekrar",B.mf,B.a3c,t.Zx)
 B.LE=new A.aR(63341,"MaterialIcons",!1)
 B.Mr=new A.c_(B.LE,null,null,null,null)
-B.a2F=new A.bo("H\u0131zl\u0131 20",null,null,null,null,null,null,null,null,null)
-B.FB=new A.hU("hizli",B.Mr,B.a2F,t.Zx)
+B.a2G=new A.bo("H\u0131zl\u0131 20",null,null,null,null,null,null,null,null,null)
+B.FB=new A.hU("hizli",B.Mr,B.a2G,t.Zx)
 B.Lp=new A.aR(62812,"MaterialIcons",!1)
 B.Mn=new A.c_(B.Lp,null,null,null,null)
 B.Dg=new A.bo("T\xfcm\xfc",null,null,null,null,null,null,null,null,null)
@@ -111643,8 +111643,8 @@ B.KT=new A.fJ(1,B.bC,B.a3e,null)
 B.PM=s([B.CJ,B.hw,B.KT],t.p)
 B.Vk=new A.wO(B.au,B.n,B.q,B.v,null,B.cf,null,0,B.PM,null)
 B.TN=new A.aq(B.pT,B.Vk,null)
-B.a2D=new A.bo("Sonu\xe7 bulunamad\u0131.",null,null,null,null,null,null,null,null,null)
-B.TO=new A.aq(B.dF,B.a2D,null)
+B.a2E=new A.bo("Sonu\xe7 bulunamad\u0131.",null,null,null,null,null,null,null,null,null)
+B.TO=new A.aq(B.dF,B.a2E,null)
 B.xO=new A.wn(null)
 B.Gr=new A.R7()
 B.RO=new A.cz([B.af,B.Gr,B.S,B.hU,B.aL,B.hU,B.b5,B.fl,B.b9,B.fl],t.Ce)
@@ -112010,8 +112010,8 @@ B.Y0=new A.l1(3,"hide")
 B.a7_=new A.l1(4,"remove")
 B.Y1=new A.l1(5,"timeout")
 B.Y2=new A.x8(null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a2K=new A.bo("\u0130lerleme s\u0131f\u0131rland\u0131",null,null,null,null,null,null,null,null,null)
-B.Y3=new A.oS(B.a2K,null,null,null,null,null,null,null,B.hx,null,null,null,null,B.lr,!1,null,null,null,B.P,null)
+B.a2L=new A.bo("\u0130lerleme s\u0131f\u0131rland\u0131",null,null,null,null,null,null,null,null,null)
+B.Y3=new A.oS(B.a2L,null,null,null,null,null,null,null,B.hx,null,null,null,null,B.lr,!1,null,null,null,B.P,null)
 B.a33=new A.bo("Bu cihazda T\xfcrk\xe7e ses y\xfckl\xfc g\xf6r\xfcnm\xfcyor. Cihaz ayarlar\u0131ndan T\xfcrk\xe7e metin okuma sesini ekleyebilirsiniz.",null,null,null,null,null,null,null,null,null)
 B.Y4=new A.oS(B.a33,null,null,null,null,null,null,null,B.hx,null,null,null,null,B.lr,!1,null,null,null,B.P,null)
 B.CO=new A.Fg(0,"permissive")
@@ -112413,27 +112413,27 @@ B.a2w=new A.bo("Bitir",null,null,null,null,null,null,null,null,null)
 B.a2x=new A.bo("WhatsApp ile kod iste",null,null,null,null,null,null,null,null,null)
 B.a2A=new A.bo("Bilgi Kartlar\u0131",null,null,null,null,null,null,null,null,null)
 B.a2B=new A.bo("Bitti",null,null,null,null,null,null,null,null,null)
-B.a2C=new A.bo("Ayr\u0131nt\u0131l\u0131 h\u0131zl\u0131 tekrar",null,null,null,null,null,null,null,null,null)
-B.a2E=new A.bo("Dinle",null,null,null,null,null,null,null,null,null)
-B.a2G=new A.bo("Yanl\u0131\u015f",null,null,null,null,null,null,null,null,null)
-B.a2H=new A.bo("Do\u011fru mu, Yanl\u0131\u015f m\u0131?",null,null,null,null,null,null,null,null,null)
-B.a2I=new A.bo("Vazge\xe7",null,null,null,null,null,null,null,null,null)
-B.a2J=new A.bo("Resmi metni a\xe7 (gov.tr)",null,null,null,null,null,null,null,null,null)
-B.a2L=new A.bo("L\xfctfen yeniden deneyin. Sorun s\xfcrerse uygulamay\u0131 g\xfcncelleyin ya da yeniden kurun.",null,null,B.bZ,null,null,null,null,null,null)
-B.a2M=new A.bo("Sil",null,null,null,null,null,null,null,null,null)
-B.a2N=new A.bo("Deneme bitirilmeden \xe7\u0131karsan cevaplar\u0131n kaydedilmez.",null,null,null,null,null,null,null,null,null)
-B.a2O=new A.bo("Sonraki",null,null,null,null,null,null,null,null,null)
+B.a2D=new A.bo("Ayr\u0131nt\u0131l\u0131 h\u0131zl\u0131 tekrar",null,null,null,null,null,null,null,null,null)
+B.a2F=new A.bo("Dinle",null,null,null,null,null,null,null,null,null)
+B.a2H=new A.bo("Yanl\u0131\u015f",null,null,null,null,null,null,null,null,null)
+B.a2I=new A.bo("Do\u011fru mu, Yanl\u0131\u015f m\u0131?",null,null,null,null,null,null,null,null,null)
+B.a2J=new A.bo("Vazge\xe7",null,null,null,null,null,null,null,null,null)
+B.a2K=new A.bo("Resmi metni a\xe7 (gov.tr)",null,null,null,null,null,null,null,null,null)
+B.a2M=new A.bo("L\xfctfen yeniden deneyin. Sorun s\xfcrerse uygulamay\u0131 g\xfcncelleyin ya da yeniden kurun.",null,null,B.bZ,null,null,null,null,null,null)
+B.a2N=new A.bo("Sil",null,null,null,null,null,null,null,null,null)
+B.a2O=new A.bo("Deneme bitirilmeden \xe7\u0131karsan cevaplar\u0131n kaydedilmez.",null,null,null,null,null,null,null,null,null)
+B.a2P=new A.bo("Sonraki",null,null,null,null,null,null,null,null,null)
 B.Dh=new A.bo("Devam et",null,null,null,null,null,null,null,null,null)
-B.a2P=new A.bo("Ba\u015fla",null,null,null,null,null,null,null,null,null)
-B.a2Q=new A.bo("Denemeden \xe7\u0131k\u0131ls\u0131n m\u0131?",null,null,null,null,null,null,null,null,null)
-B.a2R=new A.bo("Yeniden kaydet",null,null,null,null,null,null,null,null,null)
-B.a2S=new A.bo("G\xfcncel D\xfczenleme",null,null,null,null,null,null,null,null,null)
-B.a2T=new A.bo("\xc7\xf6z\xfclen sorular, yanl\u0131\u015f defteri, kart kutular\u0131, deneme sonu\xe7lar\u0131, oyun rekorlar\u0131 ve b\xf6l\xfcm kontrol listesi i\u015faretleri silinir.\n\n\u0130\u015faretledi\u011fin sorular, etkinle\u015ftirme ve ayarlar\u0131n (tema, yaz\u0131 boyutu, okuma h\u0131z\u0131) korunur.",null,null,null,null,null,null,null,null,null)
+B.a2Q=new A.bo("Ba\u015fla",null,null,null,null,null,null,null,null,null)
+B.a2R=new A.bo("Denemeden \xe7\u0131k\u0131ls\u0131n m\u0131?",null,null,null,null,null,null,null,null,null)
+B.a2S=new A.bo("Yeniden kaydet",null,null,null,null,null,null,null,null,null)
+B.a2T=new A.bo("G\xfcncel D\xfczenleme",null,null,null,null,null,null,null,null,null)
+B.a2U=new A.bo("\xc7\xf6z\xfclen sorular, yanl\u0131\u015f defteri, kart kutular\u0131, deneme sonu\xe7lar\u0131, oyun rekorlar\u0131 ve b\xf6l\xfcm kontrol listesi i\u015faretleri silinir.\n\n\u0130\u015faretledi\u011fin sorular, etkinle\u015ftirme ve ayarlar\u0131n (tema, yaz\u0131 boyutu, okuma h\u0131z\u0131) korunur.",null,null,null,null,null,null,null,null,null)
 B.Di=new A.bo("\xc7\u0131k",null,null,null,null,null,null,null,null,null)
 B.a_d=new A.n(!0,null,null,null,null,null,20,B.as,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.a2U=new A.bo("Uygulama i\xe7eri\u011fi y\xfcklenemedi.",null,B.a_d,B.bZ,null,null,null,null,null,null)
-B.a2V=new A.bo("\xd6nceki",null,null,null,null,null,null,null,null,null)
-B.a2W=new A.bo("Bildim",null,null,null,null,null,null,null,null,null)
+B.a2V=new A.bo("Uygulama i\xe7eri\u011fi y\xfcklenemedi.",null,B.a_d,B.bZ,null,null,null,null,null,null)
+B.a2W=new A.bo("\xd6nceki",null,null,null,null,null,null,null,null,null)
+B.a2X=new A.bo("Bildim",null,null,null,null,null,null,null,null,null)
 B.a2Z=new A.bo("Do\u011fru mu, Yanl\u0131\u015f m\u0131?",null,B.f3,null,null,null,null,null,null,null)
 B.a3_=new A.bo("\u0130\u015fareti kald\u0131r (bo\u015f b\u0131rak)",null,null,null,null,null,null,null,null,null)
 B.a30=new A.bo("Ara",null,null,null,null,null,null,null,null,null)

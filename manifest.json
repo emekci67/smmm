@@ -1,13 +1,13 @@
 {
-    "name": "Bağımsız Denetçilik",
+    "name": "SMMM Sınavı",
     "id": "/smmm/",
     "scope": "/smmm/",
-    "short_name": "Denetçilik",
+    "short_name": "SMMM Sınavı",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0E1322",
     "theme_color": "#0E1322",
-    "description": "Bağımsız Denetçilik: konu anlatımı, hızlı tekrar, soru bankası, deneme sınavları",
+    "description": "SMMM Sınavı: konu anlatımı, hızlı tekrar, soru bankası, deneme sınavları",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
