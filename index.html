@@ -1,19 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- flutter build --base-href /smmm/ bu değeri değiştirir. -->
   <base href="/smmm/">
 
   <meta charset="UTF-8">
@@ -23,20 +11,12 @@
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
+  <!-- viewport-fit=cover: uygulama çentik/ana ekran çubuğu altına da yayılır; SafeArea içeriği onlardan uzak tutar. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <!-- iOS meta tags & icons -->
+  <!-- iOS: ana ekrandan tam ekran web uygulaması olarak açılır. -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -48,44 +28,185 @@
   <link rel="apple-touch-icon" sizes="167x167" href="/smmm/icons/apple-touch-icon-167.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/smmm/icons/apple-touch-icon-180.png">
   <meta name="theme-color" content="#0E1322">
-  <style>html, body { background: #0E1322; }</style>
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>SMMM Sınavı</title>
   <link rel="manifest" href="manifest.json">
+  <title>SMMM Sınavı</title>
+
+  <style>
+    html, body { background: #0E1322; margin: 0; }
+    .smmm-yazi { font: 15px/1.45 -apple-system, system-ui, "Segoe UI", sans-serif; }
+    #acilis { position: fixed; inset: 0; z-index: 99990; display: flex; flex-direction: column; align-items: center; justify-content: center;
+              gap: 14px; color: #E8EAF6; text-align: center; padding: 24px; box-sizing: border-box; background: #0E1322; }
+    #acilis img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+    #acilis .ad { font-size: 22px; font-weight: 800; letter-spacing: .3px; }
+    #acilis .cubuk { width: 160px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+    #acilis .cubuk i { display: block; width: 40%; height: 100%; border-radius: 4px; background: #8C9EFF; animation: kay 1.2s ease-in-out infinite; }
+    @keyframes kay { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    #acilis-durum { max-width: 320px; opacity: .85; }
+    .smmm-dugme { border: 0; border-radius: 14px; padding: 12px 18px; font: 600 16px -apple-system, system-ui, sans-serif; cursor: pointer; }
+    #acilis-yenile { display: none; background: #8C9EFF; color: #0E1322; }
+
+    #ios-kur { display: none; position: fixed; inset: 0; z-index: 100000; overflow-y: auto; background: #0E1322; color: #1f1d2b; box-sizing: border-box;
+               padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)); }
+    #ios-kur .kart { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 20px 18px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+    #ios-kur h1 { font-size: 21px; margin: 6px 0 4px; text-align: center; }
+    #ios-kur .ust { text-align: center; }
+    #ios-kur .ust img { width: 72px; height: 72px; border-radius: 17px; }
+    #ios-kur ol { padding-left: 22px; margin: 12px 0; }
+    #ios-kur li { margin: 8px 0; }
+    #ios-kur .tus { display: inline-block; padding: 1px 8px; border-radius: 8px; background: #EEF0FB; border: 1px solid #D5D9F2; font-weight: 700; white-space: nowrap; }
+    #ios-kur svg { width: 17px; height: 17px; vertical-align: -3px; }
+    #ios-kur .uyari { background: #FFF6D6; border-radius: 14px; padding: 10px 12px; margin: 12px 0; }
+    #ios-kur .ikincil { background: none; color: #5560A8; font-weight: 600; width: 100%; margin-top: 4px; }
+    #ios-kur .birincil { background: #3D4BB8; color: #fff; width: 100%; margin-top: 8px; }
+    #ios-kur .ok { text-align: center; font-size: 30px; color: #8C9EFF; margin-top: 10px; animation: zipla 1.4s ease-in-out infinite; }
+    @keyframes zipla { 50% { transform: translateY(6px); } }
+
+    #guncelle { display: none; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 100001;
+                max-width: 460px; margin: 0 auto; background: #fff; color: #1f1d2b; border-radius: 18px; padding: 12px 14px;
+                box-shadow: 0 8px 30px rgba(0,0,0,.35); align-items: center; gap: 10px; }
+    #guncelle span { flex: 1; }
+    #guncelle .smmm-dugme { padding: 9px 14px; font-size: 15px; }
+  </style>
+
+  <script>
+    // Derleme damgası: web_yayinla.ps1 yerine yazar. Uygulama açıkken yeni sürüm yayımlanırsa "Güncelle" önerilir.
+    window.SMMM_SURUM = '20261208-1021-b74017a2';
+
+    (function () {
+      var ua = navigator.userAgent;
+      var ios = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') >= 0 && navigator.maxTouchPoints > 1);
+      var kurulu = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches ||
+                   window.matchMedia('(display-mode: fullscreen)').matches;
+      var devam = false;
+      try { devam = sessionStorage.getItem('smmm_tarayicida') === '1'; } catch (e) {}
+      // Dart tarafı (lib/web_ortam_web.dart) okur: Safari sekmesinde etkinleştirme ana ekrandaki uygulamaya geçmez.
+      window.smmmIosTarayici = ios && !kurulu;
+      window.smmmIosKurulu = ios && kurulu;
+      window.smmmKurulumGoster = ios && !kurulu && !devam;
+      // iPhone/iPad Safari sekmesinde uygulama, kullanıcı "Tarayıcıda devam et" demeden yüklenmez (10 MB'lık gereksiz indirme
+      // ve ana ekrana geçmeyecek bir etkinleştirme önlenir). flutter_bootstrap.js bu sözü bekler.
+      window.smmmBaslat = new Promise(function (coz) {
+        window.smmmBaslatCoz = coz;
+        if (!window.smmmKurulumGoster) coz();
+      });
+    })();
+  </script>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="acilis" class="smmm-yazi">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="ad">SMMM Sınavı</div>
+    <div class="cubuk"><i></i></div>
+    <div id="acilis-durum">Yükleniyor…</div>
+    <button id="acilis-yenile" class="smmm-dugme" onclick="location.reload()">Yeniden dene</button>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <!-- iPhone/iPad'de ana ekrana eklenmemişken kurulum ekranı (adımlar tarayıcıya ve iOS sürümüne göre yazılır). -->
+  <div id="ios-kur" class="smmm-yazi" role="dialog" aria-labelledby="ios-kur-baslik">
+    <div class="kart">
+      <div class="ust"><img src="icons/Icon-192.png" alt=""></div>
+      <h1 id="ios-kur-baslik">SMMM Sınavı'nı iPhone'a kurun</h1>
+      <div id="ios-kur-adimlar"></div>
+      <div class="uyari">
+        <b>Önemli:</b> Etkinleştirme kodunu <b>ana ekrandaki SMMM Sınavı simgesinden</b> açtığınız uygulamada isteyin.
+        Bu tarayıcı sekmesinde istenen kod ana ekrandaki uygulamada çalışmaz.
+      </div>
+      <button class="smmm-dugme birincil" onclick="smmmAdresKopyala(this)">Bağlantıyı kopyala</button>
+      <button class="smmm-dugme ikincil" onclick="smmmTarayicidaDevam()">Kurmadan tarayıcıda devam et (önerilmez)</button>
+    </div>
+    <div class="ok" id="ios-kur-ok">↓</div>
+  </div>
+
+  <div id="guncelle" class="smmm-yazi" role="status">
+    <span><b>Yeni sürüm hazır.</b> Deneme çözüyorsanız bitirince güncelleyin.</span>
+    <button class="smmm-dugme" style="background:#EEF0FB;color:#3D4BB8" onclick="document.getElementById('guncelle').style.display='none'">Sonra</button>
+    <button class="smmm-dugme" style="background:#3D4BB8;color:#fff" onclick="location.reload()">Güncelle</button>
+  </div>
+
   <script>
-    // Çevrimdışı çalışma: sw.js (önce ağ, ağ yoksa önbellek).
+    (function () {
+      var ua = navigator.userAgent;
+      var PAYLAS = '<svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+      var EKLE = '<span class="tus">Ana Ekrana Ekle</span>';
+
+      window.smmmTarayicidaDevam = function () {
+        try { sessionStorage.setItem('smmm_tarayicida', '1'); } catch (e) {}
+        document.getElementById('ios-kur').style.display = 'none';
+        if (window.smmmBaslatCoz) window.smmmBaslatCoz();
+      };
+      window.smmmAdresKopyala = function (d) {
+        var adres = location.origin + '/smmm/';
+        var bitti = function () { d.textContent = 'Kopyalandı — Safari\'ye yapıştırın'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(adres).then(bitti, function () { prompt('Bağlantı:', adres); });
+        else prompt('Bağlantı:', adres);
+      };
+
+      if (!window.smmmKurulumGoster) return;
+      var ipad = /iPad/.test(ua) || (ua.indexOf('Macintosh') >= 0 && navigator.maxTouchPoints > 1);
+      var uygulamaIci = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|musical_ly|BytedanceWebview|TikTok|Twitter|LinkedInApp|Pinterest|GSA\//.test(ua);
+      var digerTarayici = /CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|DuckDuckGo/.test(ua);
+      var m = ua.match(/Version\/(\d+)/);
+      var safariSurum = m ? parseInt(m[1], 10) : 0;
+      var adimlar;
+      if (uygulamaIci) {
+        adimlar = '<p>Bu sayfa bir uygulamanın içinde açıldı; buradan ana ekrana eklenemez.</p><ol>' +
+          '<li>Sağ üst/alt köşedeki <span class="tus">•••</span> menüsünden <b>Safari\'de Aç</b> (Tarayıcıda Aç) seçeneğine dokunun.</li>' +
+          '<li>Seçenek yoksa aşağıdaki <b>Bağlantıyı kopyala</b> düğmesine dokunup bağlantıyı <b>Safari</b>\'nin adres çubuğuna yapıştırın.</li>' +
+          '<li>Sayfa Safari\'de açılınca bu ekrandaki adımları izleyin.</li></ol>';
+      } else if (digerTarayici) {
+        adimlar = '<ol>' +
+          '<li>Adres çubuğundaki <span class="tus">' + PAYLAS + ' Paylaş</span> düğmesine dokunun (Chrome\'da sağ üstte).</li>' +
+          '<li>Listeden ' + EKLE + ' seçeneğine, sonra <span class="tus">Ekle</span>\'ye dokunun.</li>' +
+          '<li>Seçenek çıkmazsa <b>Bağlantıyı kopyala</b> ile adresi <b>Safari</b>\'de açın (en sorunsuz yol Safari\'dir).</li>' +
+          '<li>Ana ekranda beliren <b>SMMM Sınavı</b> simgesinden uygulamayı açın.</li></ol>';
+      } else if (safariSurum >= 26) {
+        adimlar = '<ol>' +
+          '<li>Adres çubuğunun yanındaki <span class="tus">•••</span> (üç nokta) düğmesine, sonra <span class="tus">' + PAYLAS + ' Paylaş</span>\'a dokunun.</li>' +
+          '<li>Listeyi kaydırıp ' + EKLE + '\'ye dokunun (gerekirse <b>Daha Fazla Göster</b>).</li>' +
+          '<li><b>Web Uygulaması Olarak Aç</b> seçeneği <b>açık</b> kalsın; <span class="tus">Ekle</span>\'ye dokunun.</li>' +
+          '<li>Ana ekranda beliren <b>SMMM Sınavı</b> simgesinden uygulamayı açın.</li></ol>';
+      } else {
+        adimlar = '<ol>' +
+          '<li>' + (ipad ? 'Sağ üstteki' : 'Alttaki') + ' <span class="tus">' + PAYLAS + ' Paylaş</span> düğmesine (kare ve yukarı ok) dokunun.</li>' +
+          '<li>Listeyi kaydırıp ' + EKLE + '\'ye, sonra sağ üstteki <span class="tus">Ekle</span>\'ye dokunun.</li>' +
+          '<li>Ana ekranda beliren <b>SMMM Sınavı</b> simgesinden uygulamayı açın.</li></ol>';
+      }
+      document.getElementById('ios-kur-adimlar').innerHTML = adimlar;
+      // Ok yalnızca Paylaş düğmesi altta olan eski iPhone Safari'sinde anlamlı.
+      if (uygulamaIci || digerTarayici || ipad || safariSurum >= 26) document.getElementById('ios-kur-ok').style.display = 'none';
+      document.getElementById('ios-kur').style.display = 'block';
+    })();
+
+    // Çevrimdışı çalışma ve güncelleme: sw.js (önce ağ, ağ yoksa ya da yanıt gecikirse önbellek).
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('service worker kaydedilemedi', e); });
       });
     }
-  </script>
-  <!-- iPhone/iPad Safari'de ana ekrana eklenmemişse kurulum yönergesi (etkinleştirme ana ekrandaki uygulamada yapılmalı). -->
-  <div id="ios-kur" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99999;background:#fff;color:#1f1d2b;border-radius:18px;padding:14px 16px 14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:15px/1.45 -apple-system,system-ui,sans-serif">
-    <button onclick="document.getElementById('ios-kur').style.display='none'" aria-label="Kapat" style="position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;color:#777">×</button>
-    <b>iPhone'a kurun</b><br>
-    Alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok) dokunun → <b>Ana Ekrana Ekle</b> → <b>Ekle</b>.
-    Sonra uygulamayı <b>ana ekrandaki SMMM Sınavı simgesinden</b> açıp etkinleştirin; Safari'de yapılan etkinleştirme ana ekrandaki uygulamaya geçmez.
-  </div>
-  <script>
+    // Kalıcı depolama: tarayıcı yer açarken etkinleştirme ve ilerleme kaydının silinmesini önlemeye çalışır.
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persisted().then(function (p) { if (!p) return navigator.storage.persist(); }).catch(function () {});
+      }
+    } catch (e) {}
+    // Yeni sürüm denetimi: uygulama öne geldiğinde ve yarım saatte bir surum.txt okunur; farklıysa "Güncelle" önerilir.
     (function () {
-      var ua = navigator.userAgent;
-      var ios = /iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') >= 0 && navigator.maxTouchPoints > 1);
-      var kurulu = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-      if (ios && !kurulu) document.getElementById('ios-kur').style.display = 'block';
+      var surum = window.SMMM_SURUM;
+      if (!surum || surum.indexOf('__') === 0) return;
+      function denetle() {
+        if (!navigator.onLine) return;
+        fetch('surum.txt?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (y) { return y.ok ? y.text() : ''; })
+          .then(function (t) {
+            t = (t || '').trim();
+            if (t && t !== surum && t.length < 64) document.getElementById('guncelle').style.display = 'flex';
+          })
+          .catch(function () {});
+      }
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') denetle(); });
+      setTimeout(denetle, 20000);
+      setInterval(denetle, 30 * 60 * 1000);
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>

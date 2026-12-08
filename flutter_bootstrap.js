@@ -40,8 +40,52 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"4d35714800b9266b6693a58e1225ecd7e9e45ed7","wasmHashes":{"canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};
 
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "4281784918" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
+
+// Özel önyükleyici (Flutter'ın varsayılanının yerine):
+//  - Flutter'ın eski servis çalışanını (flutter_service_worker.js) KAYDETMEZ; çevrimdışı çalışmayı sw.js sağlar.
+//  - Açılış ekranını ilk kare çizilince kaldırır; yükleme takılırsa ya da hata olursa "Yeniden dene" gösterir.
+//  - iPhone/iPad Safari sekmesinde (ana ekrana eklenmemişken) uygulamayı, kullanıcı kurulum ekranında
+//    "Tarayıcıda devam et" diyene kadar yüklemez (index.html: window.smmmBaslat).
+(function () {
+  var acilis = document.getElementById('acilis');
+  var durum = document.getElementById('acilis-durum');
+  var bitti = false;
+
+  function sorunGoster(metin) {
+    if (bitti || !acilis) return;
+    if (durum) durum.textContent = metin;
+    var dugme = document.getElementById('acilis-yenile');
+    if (dugme) dugme.style.display = 'inline-block';
   }
-});
+
+  window.addEventListener('flutter-first-frame', function () {
+    bitti = true;
+    if (acilis) acilis.remove();
+  });
+
+  function yukle() {
+    if (durum) durum.textContent = 'Yükleniyor…';
+    setTimeout(function () {
+      sorunGoster('Yükleme sürüyor. İlk açılışta yaklaşık 10 MB indirilir; bağlantınız yavaşsa biraz bekleyin ya da yeniden deneyin.');
+    }, 25000);
+    _flutter.loader
+      .load({
+        onEntrypointLoaded: async function (motor) {
+          if (durum) durum.textContent = 'Hazırlanıyor…';
+          try {
+            var calistirici = await motor.initializeEngine();
+            await calistirici.runApp();
+          } catch (e) {
+            console.error(e);
+            sorunGoster('Uygulama başlatılamadı. İnternete bağlanıp yeniden deneyin; ilk açılıştan sonra internetsiz de çalışır.');
+          }
+        },
+      })
+      .catch(function (e) {
+        console.error(e);
+        sorunGoster('Uygulama yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.');
+      });
+  }
+
+  (window.smmmBaslat || Promise.resolve()).then(yukle);
+})();
