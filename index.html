@@ -70,8 +70,8 @@
   </style>
 
   <script>
-    // Derleme damgası: web_yayinla.ps1 yerine yazar. Uygulama açıkken yeni sürüm yayımlanırsa "Güncelle" önerilir.
-    window.SMMM_SURUM = '20261211-1712-59784352';
+    // Derleme damgası: araclar/web_hazirla.py yerine yazar. Uygulama açıkken yeni sürüm yayımlanırsa "Güncelle" önerilir.
+    window.SMMM_SURUM = '20261211-180856-73e9b423';
 
     (function () {
       var ua = navigator.userAgent;
@@ -90,6 +90,27 @@
         window.smmmBaslatCoz = coz;
         if (!window.smmmKurulumGoster) coz();
       });
+
+      // Servis çalışanına (sw.js) sürümünü sorar; yanıt gelmezse (eski düzen çalışan) boş döner.
+      window.smmmSurumSor = function (isci) {
+        return new Promise(function (coz) {
+          var z = setTimeout(function () { coz(''); }, 3000);
+          try {
+            var k = new MessageChannel();
+            k.port1.onmessage = function (e) { clearTimeout(z); coz(String(e.data || '')); };
+            isci.postMessage('surum', [k.port2]);
+          } catch (e) { clearTimeout(z); coz(''); }
+        });
+      };
+      // Sayfa, hangi sürümle açıldığını servis çalışanına bildirir (ilk iş: dosyalar istenmeden önce). Sonradan daha yeni
+      // bir sürüm devreye girse de bu sayfa kendi sürümünün dosyalarını almayı sürdürür; başka sürümün dosyası karışmaz.
+      window.smmmSurumBildir = function () {
+        try {
+          var SW = navigator.serviceWorker;
+          if (SW && SW.controller && window.SMMM_SURUM.indexOf('__') !== 0) SW.controller.postMessage({ tur: 'sayfa', surum: window.SMMM_SURUM });
+        } catch (e) {}
+      };
+      window.smmmSurumBildir();
     })();
   </script>
 </head>
@@ -121,7 +142,7 @@
   <div id="guncelle" class="smmm-yazi" role="status">
     <span><b>Yeni sürüm hazır.</b> Deneme çözüyorsanız bitirince güncelleyin.</span>
     <button class="smmm-dugme" style="background:#EEF0FB;color:#3D4BB8" onclick="document.getElementById('guncelle').style.display='none'">Sonra</button>
-    <button class="smmm-dugme" style="background:#3D4BB8;color:#fff" onclick="location.reload()">Güncelle</button>
+    <button class="smmm-dugme" style="background:#3D4BB8;color:#fff" onclick="smmmGuncelle()">Güncelle</button>
   </div>
 
   <script>
@@ -178,29 +199,96 @@
       document.getElementById('ios-kur').style.display = 'block';
     })();
 
-    // Çevrimdışı çalışma ve güncelleme: sw.js (önce ağ, ağ yoksa ya da yanıt gecikirse önbellek).
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('service worker kaydedilemedi', e); });
-      });
-    }
     // Kalıcı depolama: tarayıcı yer açarken etkinleştirme ve ilerleme kaydının silinmesini önlemeye çalışır.
     try {
       if (navigator.storage && navigator.storage.persist) {
         navigator.storage.persisted().then(function (p) { if (!p) return navigator.storage.persist(); }).catch(function () {});
       }
     } catch (e) {}
-    // Yeni sürüm denetimi: uygulama öne geldiğinde ve yarım saatte bir surum.txt okunur; farklıysa "Güncelle" önerilir.
+    // Çevrimdışı çalışma ve güncelleme (sw.js): her sürüm kendi önbelleğinden açılır. Yeni sürüm arka planda TÜMÜYLE inip
+    // doğrulanınca devreye girer; bu sayfa eski sürümüyle çalışmayı sürdürür ve "Yeni sürüm hazır" gösterilir. "Güncelle"
+    // sayfayı yeniler: yeni sürüm açılır. Yarım inmiş sürüm hiçbir zaman gösterilmez.
     (function () {
       var surum = window.SMMM_SURUM;
-      if (!surum || surum.indexOf('__') === 0) return;
+      var damgali = !!surum && surum.indexOf('__') !== 0;
+      var SW = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+      var kayit = null, yenilendi = false, kurulamadi = 0, zorla = false;
+
+      function yenile() { if (!yenilendi) { yenilendi = true; location.reload(); } }
+      function bildir() {
+        // Uygulama daha açılmadıysa (açılış ekranı duruyorsa) sorulmadan yenilenir; art arda yenilemeye girilmez.
+        if (document.getElementById('acilis') && !window.smmmKurulumGoster) {
+          var son = 0;
+          try { son = +sessionStorage.getItem('smmm_gecis') || 0; } catch (e) {}
+          if (Date.now() - son > 60000) {
+            try { sessionStorage.setItem('smmm_gecis', String(Date.now())); } catch (e) {}
+            return yenile();
+          }
+        }
+        document.getElementById('guncelle').style.display = 'flex';
+      }
+      // Sayfayı denetleyen çalışan daha yeni bir sürümdeyse o sürüm hazır demektir: yenileyince açılır.
+      function karsilastir() {
+        if (!damgali || !SW || !SW.controller) return;
+        window.smmmSurumSor(SW.controller).then(function (v) { if (v && v !== surum) bildir(); });
+      }
+      function izle(isci) {
+        if (!isci) return;
+        var kuruldu = false;
+        isci.addEventListener('statechange', function () {
+          if (isci.state === 'installed') kuruldu = true;
+          else if (isci.state === 'redundant' && !kuruldu) kurulamadi++;
+        });
+      }
+      function kaydet() {
+        SW.register('sw.js').then(function (k) {
+          kayit = k;
+          izle(k.installing);
+          k.addEventListener('updatefound', function () { izle(k.installing); });
+          karsilastir();
+        }).catch(function (e) { console.warn('service worker kaydedilemedi', e); });
+      }
+
+      window.smmmGuncelle = function () {
+        if (!(zorla && navigator.onLine)) return yenile();
+        // Yeni sürüm üst üste kurulamadı: önbellek ve servis çalışanı bırakılır, sayfa doğrudan ağdan açılır.
+        var isler = [];
+        try {
+          if (kayit) isler.push(kayit.unregister());
+          if (window.caches) isler.push(caches.keys().then(function (adlar) {
+            return Promise.all(adlar.filter(function (ad) { return ad.indexOf('smmm') === 0; }).map(function (ad) { return caches.delete(ad); }));
+          }));
+        } catch (e) {}
+        Promise.all(isler).catch(function () {}).then(function () { location.replace(location.pathname + '?g=' + Date.now()); });
+      };
+
+      if (SW) {
+        SW.addEventListener('controllerchange', function () {
+          window.smmmSurumBildir();
+          karsilastir();
+        });
+        window.addEventListener('load', kaydet);
+      }
+
+      // Yeni sürüm denetimi: uygulama öne geldiğinde ve yarım saatte bir surum.txt okunur.
+      if (!damgali) return;
       function denetle() {
         if (!navigator.onLine) return;
+        // İlk kurulum yarıda kaldıysa (bağlantı koptu) yeniden başlatılır; inen dosyalar yeniden indirilmez.
+        if (SW && !SW.controller && kayit && !kayit.active && !kayit.installing && !kayit.waiting) kaydet();
         fetch('surum.txt?t=' + Date.now(), { cache: 'no-store' })
           .then(function (y) { return y.ok ? y.text() : ''; })
           .then(function (t) {
             t = (t || '').trim();
-            if (t && t !== surum && t.length < 64) document.getElementById('guncelle').style.display = 'flex';
+            if (!t || t.length >= 64) return;
+            if (t !== surum) {
+              // Sayfayı denetleyen servis çalışanı yoksa yenileme doğrudan ağdan gelir.
+              if (!SW || !kayit || !SW.controller) return bildir();
+              // Yeni sürüm indirilmeye başlanır; kurulup devreye girince (controllerchange) bildirim gösterilir.
+              kayit.update().catch(function () {});
+              if (kurulamadi >= 3) { zorla = true; bildir(); }
+            }
+            karsilastir();
           })
           .catch(function () {});
       }
